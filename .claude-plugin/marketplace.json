@@ -14,8 +14,8 @@
         "source": "git-subdir",
         "url": "https://github.com/HeiTuz/MPW.git",
         "path": "./plugins/mpw",
-        "ref": "mpw-plugin-v4.3.9",
-        "sha": "282f706e7eba21653abab096b8edfb4dc9dd06ed"
+        "ref": "mpw-plugin-v4.4.0",
+        "sha": "81d189aced9ec320f3c1156e1cd3559730b53928"
       },
       "description": "거친 요청을 결과·검증까지 닫힌 프롬프트로 바꾸는 작성·검토 스킬",
       "category": "productivity",
