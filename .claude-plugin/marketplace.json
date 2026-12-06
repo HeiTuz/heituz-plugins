@@ -14,10 +14,10 @@
         "source": "git-subdir",
         "url": "https://github.com/HeiTuz/MPW.git",
         "path": "./plugins/mpw",
-        "ref": "mpw-plugin-v4.9.5",
-        "sha": "84476915bc225739bb478caa3a6c0258b85f2b52"
+        "ref": "mpw-plugin-v5.0.0",
+        "sha": "0e550546a6b88328b369fdd0957fd08f713013ff"
       },
-      "description": "거친 요청을 결과·검증까지 닫힌 프롬프트로 바꾸는 작성·검토 스킬",
+      "description": "이미지·영상 생성·편집 요청을 대상 모델·표면에 맞는 실행 프롬프트로 컴파일하는 스킬",
       "category": "productivity",
       "homepage": "https://github.com/HeiTuz/MPW"
     }
