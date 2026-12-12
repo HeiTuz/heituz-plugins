@@ -10,8 +10,8 @@
         "source": "git-subdir",
         "url": "https://github.com/HeiTuz/MPW.git",
         "path": "./plugins/mpw",
-        "ref": "mpw-plugin-v5.5.3",
-        "sha": "fd072f61b34d13e9bad4e3615b25e25dbaff2ffb"
+        "ref": "mpw-plugin-v5.5.4",
+        "sha": "982c1293c71e0ad585fe5c48957318244b85288e"
       },
       "policy": {
         "installation": "AVAILABLE",
