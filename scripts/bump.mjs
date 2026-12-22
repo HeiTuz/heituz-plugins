@@ -15,10 +15,11 @@ export function readJson(file) { return JSON.parse(fs.readFileSync(file, "utf8")
 function writeJson(file, value) { fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n"); }
 
 export function resolveTag(url, tag) {
-  const result = spawnSync("git", ["ls-remote", url, "refs/tags/" + tag, "refs/tags/" + tag + "^{}"], { encoding: "utf8" });
+  const target = "refs/tags/" + tag;
+  const result = spawnSync("git", ["ls-remote", "--", url, target, target + "^{}"], { encoding: "utf8" });
   if (result.status !== 0) throw new Error("git ls-remote failed for " + url + ": " + result.stderr);
   const lines = result.stdout.trim().split("\n").filter(Boolean).map((line) => line.split("\t"));
-  const peeled = lines.find(([, ref]) => ref.endsWith("^{}")) || lines[0];
+  const peeled = lines.find(([, ref]) => ref === target + "^{}") || lines.find(([, ref]) => ref === target);
   if (!peeled) throw new Error("tag " + tag + " not found in " + url);
   return peeled[0];
 }

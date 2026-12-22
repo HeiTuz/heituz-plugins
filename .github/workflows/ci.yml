@@ -2,12 +2,36 @@ name: ci
 on: [push, pull_request]
 permissions:
   contents: read
+
 jobs:
   catalogs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '22' }
-      - name: catalogs agree and pins exist upstream
-        run: node scripts/check.mjs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Check catalog parity and pin format without credentials
+        run: node scripts/check.mjs --offline
+
+  upstream:
+    needs: catalogs
+    if: github.repository == 'HeiTuz/heituz-plugins' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: mpw-release-check
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify release tags against upstream commits
+        env:
+          MPW_RELEASE_READ_KEY: ${{ secrets.MPW_RELEASE_READ_KEY }}
+        run: bash scripts/check-upstream.sh
