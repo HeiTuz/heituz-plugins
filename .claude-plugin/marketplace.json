@@ -14,8 +14,8 @@
         "source": "git-subdir",
         "url": "https://github.com/HeiTuz/MPW.git",
         "path": "./plugins/mpw",
-        "ref": "mpw-plugin-v6.3.3",
-        "sha": "68b4cdcdc358b94259322bcef21fbdcb13a1ce26"
+        "ref": "mpw-plugin-v6.3.4",
+        "sha": "fa69329f2533e5dc00374bc578ae348d822147f1"
       },
       "description": "이미지·영상 생성·편집 요청을 대상 모델·표면에 맞는 실행 프롬프트로 컴파일하는 스킬",
       "category": "productivity",
